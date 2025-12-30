@@ -1,0 +1,3 @@
+[submodule "vendor/EPUB2XTC"]
+	path = vendor/EPUB2XTC
+	url = https://github.com/Rafal-P-Mazur/EPUB2XTC.git
