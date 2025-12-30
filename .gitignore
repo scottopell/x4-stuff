@@ -1,0 +1,11 @@
+# Logs
+server.log
+
+# Test artifacts
+*.bin
+
+# Downloaded device files (user-specific)
+downloads/
+
+# Claude Code local settings
+.claude/settings.local.json
