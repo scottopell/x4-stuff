@@ -11,8 +11,9 @@ import AppKit
 #endif
 
 struct ContentView: View {
+    @ObservedObject var device: X4Device
+
     @State private var markdownInput: String = sampleMarkdown
-    @State private var x4Host: String = "192.168.0.176"
     @State private var filename: String = "article.xtc"
 
     @State private var isProcessing = false
@@ -110,9 +111,12 @@ struct ContentView: View {
                 HStack {
                     Text("Host:")
                         .frame(width: 60, alignment: .trailing)
-                    TextField("IP Address", text: $x4Host)
+                    TextField("IP Address", text: $device.host)
                         .textFieldStyle(.roundedBorder)
-                        .frame(width: 140)
+                        .frame(width: 120)
+                    Circle()
+                        .fill(device.isConnected ? Color.green : Color.gray)
+                        .frame(width: 8, height: 8)
                 }
 
                 HStack {
@@ -238,15 +242,6 @@ struct ContentView: View {
             let xtcData = XTCPacker.pack(pages: ditheredPages)
             lastXTCData = xtcData
 
-            // Debug: save to temp file for inspection
-            let debugPath = "/tmp/debug-article.xtc"
-            try? xtcData.write(to: URL(fileURLWithPath: debugPath))
-            print("DEBUG: Saved XTC to \(debugPath)")
-            print("DEBUG: Pages: \(ditheredPages.count)")
-            for (i, p) in ditheredPages.enumerated() {
-                print("DEBUG: Page \(i): \(p.width)x\(p.height), bpp=\(p.bitsPerPixel)")
-            }
-
             let size = ByteCountFormatter.string(fromByteCount: Int64(xtcData.count), countStyle: .file)
             statusMessage = "Ready! \(ditheredPages.count) pages, \(size)"
 
@@ -261,13 +256,21 @@ struct ContentView: View {
         guard let data = lastXTCData else { return }
 
         isProcessing = true
-        statusMessage = "Uploading to X4 at \(x4Host)..."
+        statusMessage = "Checking connection to \(device.host)..."
+
+        // Check connection first
+        let connected = await device.checkConnection()
+        if !connected {
+            statusMessage = device.connectionError ?? "Cannot connect to X4"
+            isProcessing = false
+            return
+        }
+
+        statusMessage = "Uploading to X4..."
 
         do {
-            let success = try await X4Uploader.upload(data: data, filename: filename, host: x4Host)
-            if success {
-                statusMessage = "Uploaded \(filename) successfully!"
-            }
+            try await device.upload(data: data, filename: filename)
+            statusMessage = "Uploaded \(filename) successfully!"
         } catch {
             statusMessage = "Upload error: \(error.localizedDescription)"
         }
@@ -325,5 +328,5 @@ Testing complete. Generated with ArticleToXTC on macOS/iOS.
 """
 
 #Preview {
-    ContentView()
+    ContentView(device: X4Device())
 }

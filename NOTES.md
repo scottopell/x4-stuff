@@ -80,11 +80,16 @@ Reference implementation: [WebServer-esp32 FSBrowser.ino](https://github.com/zho
 |----------|--------|---------|
 | `/edit` | GET | Load editor UI (edit.htm) |
 | `/edit` | POST | Upload file (multipart/form-data) |
-| `/edit` | PUT | Create empty file |
-| `/edit` | DELETE | Delete file |
+| `/edit` | PUT | Create file/dir (trailing `/` = directory) |
+| `/edit` | DELETE | Delete file/dir (trailing `/` required for dirs) |
 | `/list?dir=/` | GET | List directory contents (JSON) |
 | `/all` | GET | Heap status, analog input, GPIO as JSON |
 | `/*` | GET | Serve file from filesystem |
+
+**Important**: Directory operations require trailing slash in path:
+- Create dir: `PUT /edit` with `path=/mydir/`
+- Delete dir: `DELETE /edit` with `path=/mydir/`
+- Files: no trailing slash needed
 
 ### Curl Examples (from FSBrowser.ino):
 ```bash
@@ -242,6 +247,27 @@ Device auto-generates .i1/.z1 companion files
 ---
 
 ## Session Log
+
+### 2025-12-29
+- Cleaned up debug code from ContentView.swift (removed /tmp writes and print statements)
+- Enhanced X4Uploader → X4Device class with:
+  - Connection status tracking (`isConnected`, `connectionError`)
+  - Specific error messages for timeout, unreachable host, network issues
+  - Host persistence via UserDefaults
+- Full FSBrowser implementation:
+  - `listDirectory()` - list files/folders with JSON parsing
+  - `upload()` - multipart form-data upload to any path
+  - `deleteFile()` - DELETE request support
+  - `createFile()` - PUT request for new files/folders
+  - `downloadFile()` - GET file contents
+- New X4FileBrowser.swift view:
+  - Connection bar with status indicator
+  - Directory navigation with breadcrumbs
+  - File list with icons based on extension
+  - Upload/download/delete via toolbar and context menu
+  - Confirmation dialog for destructive operations
+- App now uses TabView with two tabs: Converter and Files
+- Shared X4Device instance across tabs for consistent state
 
 ### 2025-12-28
 - Explored same-network mode web interface via Playwright
