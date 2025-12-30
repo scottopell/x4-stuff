@@ -1,9 +1,32 @@
 XTEINK X4
 ================
 
-Bought Dec 2025 from https://www.aliexpress.us/item/3256810112353373.html?spm=a2g0o.order_list.order_list_main.23.377f18028lu5fS&gatewayAdapt=glo2usa
+Research and tools for the XTEINK X4 e-ink reader.
+
+Bought Dec 2025 from [AliExpress](https://www.aliexpress.us/item/3256810112353373.html)
 
 Firmware version: XTOS V3.1.4
+
+## ArticleToXTC
+
+Native Swift app for converting articles to XTC format with proper e-ink rendering.
+
+See [ArticleToXTC/README.md](ArticleToXTC/README.md) for details.
+
+**Features:**
+- Markdown → HTML → XTC conversion pipeline
+- WebKit-based rendering with live preview
+- Floyd-Steinberg dithering optimized for e-ink
+- Direct upload to X4 over WiFi
+- macOS app (iOS planned)
+
+## Research Notes
+
+See [NOTES.md](NOTES.md) for detailed findings on:
+- X4 web API endpoints
+- XTC binary format (reverse-engineered)
+- EPUB 2.0 compatibility
+- Text encoding issues
 
 # Resources
 

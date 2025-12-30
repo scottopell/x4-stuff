@@ -19,6 +19,9 @@ struct ContentView: View {
     @State private var statusMessage: String = ""
     @State private var pageCount: Int = 0
     @State private var lastXTCData: Data?
+    @State private var capturedPages: [CGImage] = []
+    @State private var previewPageIndex: Int = 0
+    @State private var showCapturedPreview = false
 
     @StateObject private var renderer = HTMLRenderer()
 
@@ -43,21 +46,54 @@ struct ContentView: View {
                 HStack {
                     Text("X4 Preview")
                         .font(.headline)
+
                     Spacer()
-                    if renderer.totalPages > 0 {
+
+                    if !capturedPages.isEmpty {
+                        Toggle("Captured", isOn: $showCapturedPreview)
+                            .toggleStyle(.checkbox)
+                            .font(.caption)
+                    }
+
+                    if showCapturedPreview && capturedPages.count > 0 {
+                        HStack(spacing: 4) {
+                            Button("◀") {
+                                previewPageIndex = max(0, previewPageIndex - 1)
+                            }
+                            .disabled(previewPageIndex == 0)
+
+                            Text("\(previewPageIndex + 1)/\(capturedPages.count)")
+                                .font(.caption)
+                                .frame(width: 50)
+
+                            Button("▶") {
+                                previewPageIndex = min(capturedPages.count - 1, previewPageIndex + 1)
+                            }
+                            .disabled(previewPageIndex >= capturedPages.count - 1)
+                        }
+                    } else if renderer.totalPages > 0 {
                         Text("Page \(renderer.currentPage)/\(renderer.totalPages)")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
                 }
 
-                // WebView at exact X4 dimensions
-                WebViewPreview(webView: renderer.webView)
-                    .frame(width: X4Display.width, height: X4Display.height)
-                    .border(Color.black, width: 2)
-                    .background(Color.white)
+                // Preview: either live WebView or captured page
+                ZStack {
+                    if showCapturedPreview && previewPageIndex < capturedPages.count {
+                        // Show captured dithered page
+                        Image(decorative: capturedPages[previewPageIndex], scale: 1.0)
+                            .interpolation(.none)
+                    } else {
+                        // Live WebView
+                        WebViewPreview(webView: renderer.webView)
+                    }
+                }
+                .frame(width: X4Display.width, height: X4Display.height)
+                .border(Color.black, width: 2)
+                .background(Color.white)
 
-                Text(renderer.statusText)
+                Text(showCapturedPreview ? "Showing dithered output" : renderer.statusText)
                     .font(.caption)
                     .foregroundColor(.secondary)
                     .frame(height: 20)
@@ -190,6 +226,12 @@ struct ContentView: View {
                     ditheredPages.append(dithered)
                 }
             }
+
+            // Store for preview
+            capturedPages = ditheredPages
+            previewPageIndex = 0
+            showCapturedPreview = true
+
             statusMessage = "Packing XTC..."
 
             // Step 4: Pack into XTC

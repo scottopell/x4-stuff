@@ -77,8 +77,8 @@ class HTMLRenderer: NSObject, ObservableObject, WKNavigationDelegate {
                     margin: 0;
                     padding: 0;
                     font-family: Georgia, 'Times New Roman', serif;
-                    font-size: 18px;
-                    line-height: 1.5;
+                    font-size: 32px;
+                    line-height: 1.4;
                     color: black;
                     background: white;
                 }
@@ -86,24 +86,24 @@ class HTMLRenderer: NSObject, ObservableObject, WKNavigationDelegate {
                     padding: \(Int(X4Display.margin))px;
                 }
                 h1 {
-                    font-size: 28px;
+                    font-size: 48px;
                     font-weight: bold;
-                    margin: 0 0 16px 0;
+                    margin: 0 0 24px 0;
                     line-height: 1.2;
                 }
                 h2 {
-                    font-size: 22px;
+                    font-size: 40px;
                     font-weight: bold;
-                    margin: 20px 0 12px 0;
+                    margin: 32px 0 16px 0;
                     line-height: 1.3;
                 }
                 h3 {
-                    font-size: 18px;
+                    font-size: 36px;
                     font-weight: bold;
-                    margin: 16px 0 8px 0;
+                    margin: 24px 0 12px 0;
                 }
                 p {
-                    margin: 0 0 12px 0;
+                    margin: 0 0 20px 0;
                     text-align: justify;
                     hyphens: auto;
                     -webkit-hyphens: auto;
@@ -119,22 +119,22 @@ class HTMLRenderer: NSObject, ObservableObject, WKNavigationDelegate {
                     height: auto;
                 }
                 blockquote {
-                    margin: 12px 0;
-                    padding-left: 16px;
-                    border-left: 3px solid #333;
+                    margin: 20px 0;
+                    padding-left: 24px;
+                    border-left: 4px solid #333;
                     font-style: italic;
                 }
                 code {
                     font-family: Menlo, Monaco, monospace;
-                    font-size: 14px;
-                    background: #eee;
-                    padding: 2px 4px;
+                    font-size: 28px;
+                    background: #ddd;
+                    padding: 4px 8px;
                 }
                 pre {
                     font-family: Menlo, Monaco, monospace;
-                    font-size: 12px;
-                    background: #eee;
-                    padding: 12px;
+                    font-size: 24px;
+                    background: #ddd;
+                    padding: 20px;
                     overflow-x: auto;
                     white-space: pre-wrap;
                 }
