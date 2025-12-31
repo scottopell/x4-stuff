@@ -2,8 +2,6 @@
 //  ArticleToXTCApp.swift
 //  ArticleToXTC
 //
-//  Created by Scott Opell on 12/29/25.
-//
 
 import SwiftUI
 
