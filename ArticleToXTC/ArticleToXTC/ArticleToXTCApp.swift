@@ -11,15 +11,22 @@ struct ArticleToXTCApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MainView(device: device)
+            #if os(macOS)
+            MainViewMac(device: device)
+            #else
+            ContentViewiOS(device: device)
+            #endif
         }
+        #if os(macOS)
         .commands {
             CommandGroup(replacing: .newItem) {}
         }
+        #endif
     }
 }
 
-struct MainView: View {
+#if os(macOS)
+struct MainViewMac: View {
     @ObservedObject var device: X4Device
     @State private var selectedTab = 0
 
@@ -41,3 +48,4 @@ struct MainView: View {
         }
     }
 }
+#endif

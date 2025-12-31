@@ -5,6 +5,7 @@
 //  Native macOS file browser for the X4 e-reader
 //
 
+#if os(macOS)
 import SwiftUI
 import UniformTypeIdentifiers
 import AppKit
@@ -393,3 +394,4 @@ struct X4FileBrowser: View {
     }
     .frame(width: 500, height: 400)
 }
+#endif // os(macOS)

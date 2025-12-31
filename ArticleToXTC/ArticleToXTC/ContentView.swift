@@ -2,13 +2,12 @@
 //  ContentView.swift
 //  ArticleToXTC
 //
-//  Main UI for converting articles to XTC format
+//  Main UI for converting articles to XTC format (macOS)
 //
 
-import SwiftUI
 #if os(macOS)
+import SwiftUI
 import AppKit
-#endif
 
 struct ContentView: View {
     @ObservedObject var device: X4Device
@@ -298,9 +297,14 @@ struct ContentView: View {
     #endif
 }
 
-// MARK: - Sample Content
+#Preview {
+    ContentView(device: X4Device())
+}
+#endif // os(macOS)
 
-private let sampleMarkdown = """
+// MARK: - Sample Content (shared)
+
+let sampleMarkdown = """
 # EPUB Upload Test
 
 This is a test article to verify **XTC rendering** on the XTEINK X4 e-reader.
@@ -326,7 +330,3 @@ func hello() {
 
 Testing complete. Generated with ArticleToXTC on macOS/iOS.
 """
-
-#Preview {
-    ContentView(device: X4Device())
-}
